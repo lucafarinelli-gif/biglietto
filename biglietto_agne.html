@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biglietto Interattivo — Auguri!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjISOXU6oKIxA_3fQZ1BEjn06MkQt0pi1FvBTh2lhT4bT7LsBWeSINUTNfLKh_EbFd5phGT3IP2rn7nZnIIC0uaP6Td1Qa8sRJx02r7yHate_qfWoUd0iAfFINLdlxyRjEXQ1QfMhKT5toRMKVLpmRy7POWUPghU7B_l_vG6Ki57M8wO_Buj_b-QSykIw/s600/tanti-auguri-agnese-136003.gif') center/cover no-repeat;
+      font-family: 'Comic Neue', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: #ff00ff;
+      text-shadow: 2px 2px 0 #00ff66, -2px -2px 0 #00ff66, 2px -2px 0 #00ff66, -2px 2px 0 #00ff66;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin: 0 20px 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      font-size: 1.5em;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      color: white;
+      background-color: #ff00aa;
+      text-shadow: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.1s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    #overlay img {
+      max-width: 90%;
+      max-height: 70vh;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    #overlay h2 {
+      margin-top: 20px;
+      color: #fff700;
+      font-size: 1.6em;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    #overlay button {
+      margin-top: 20px;
+      background: #ff00aa;
+    }
+  </style>
+</head>
+<body>
+  <h1>HAI DA FARE IL 26 NOVEMBRE?</h1>
+  <div class="buttons">
+    <button id="yes">SI</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div id="overlay">
+    <img id="overlayImage" src="" alt="immagine" />
+    <h2 id="overlayText"></h2>
+    <button id="back">Torna indietro</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const overlay = document.getElementById('overlay');
+    const overlayImage = document.getElementById('overlayImage');
+    const overlayText = document.getElementById('overlayText');
+    const backBtn = document.getElementById('back');
+
+    yesBtn.addEventListener('click', () => {
+      overlay.style.display = 'flex';
+      overlayImage.src = 'https://scontent-fco2-1.xx.fbcdn.net/v/t51.82787-15/558684781_18339035464206268_8165956751675330101_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=AyePmLrA1BgQ7kNvwGntW14&_nc_oc=AdkxEGw0At1Cj-YMy94hAI1APmJ7Iz7_AKZ0llZytbIlH_dCRE4gRecWxk5rVksAysw&_nc_zt=23&_nc_ht=scontent-fco2-1.xx&_nc_gid=ACrI6UTALjVCFuwPKugI0w&oh=00_Afi3UApGCmHbGNu42YQqd5AHqVRqmi5bHKDy2zdcEu4Iuw&oe=69157602';
+      overlayText.textContent = 'NON PREOCCUPARTI, SCEGLI PURE LA DATA CHE PREFERISCI';
+    });
+
+    noBtn.addEventListener('click', () => {
+      overlay.style.display = 'flex';
+      overlayImage.src = 'https://scontent-fco2-1.xx.fbcdn.net/v/t39.30808-6/577113609_831798796207309_4769509492536928918_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=llPeqMdjBYgQ7kNvwFC3_ck&_nc_oc=AdltR5lIBqveFYWGL9RyspnWCWNEfl9YIKUo1IHpzE0YvVls99i64mDvMhEb74TYFeo&_nc_zt=23&_nc_ht=scontent-fco2-1.xx&_nc_gid=jV7GehkrGg_BBOPE7Dtxhw&oh=00_Afgb77i0iLauii6WpkoDiAYw2MefOJqrtvwO2pcUe8LRrQ&oe=69156B93';
+      overlayText.textContent = 'ORA SÌ';
+    });
+
+    backBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+      overlayImage.src = '';
+      overlayText.textContent = '';
+    });
+  </script>
+</body>
+</html>
